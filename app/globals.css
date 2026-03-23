@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Utilities for Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
+@layer base {
+  :root {
+    /* Primary: #3B5BDB (Blue) -> HSL 228, 70%, 55% */
+    /* Accent: #F59E0B (Amber) -> HSL 38, 92%, 50% */
+    /* Dark: #1E293B (Slate 800) -> HSL 217, 33%, 17% */
+    /* Light BG: #F8FAFC (Slate 50) -> HSL 210, 40%, 98% */
+    /* Text: #334155 (Slate 700) -> HSL 215, 25%, 27% */
+
+    --background: 210 40% 98%;
+    --foreground: 215 25% 27%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+    
+    --primary: 228 70% 55%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 16% 47%;
+    
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 228 70% 55%;
+    
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 217 33% 17%;
+    --foreground: 210 40% 98%;
+    
+    --card: 215 28% 13%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 215 28% 13%;
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 228 80% 65%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 217 33% 17%;
+    
+    --muted: 215 28% 23%;
+    --muted-foreground: 215 20% 65%;
+    
+    --accent: 38 92% 50%;
+    --accent-foreground: 217 33% 17%;
+    
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 215 25% 27%;
+    --input: 215 25% 27%;
+    --ring: 212 26% 83%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Apply Plus Jakarta Sans to all headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
